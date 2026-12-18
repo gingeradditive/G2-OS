@@ -98,6 +98,8 @@ order inside the image's chroot:
 | `10-config-raspberry` | Boot config, UART, I2C, swap, user setup |
 | `30-headless-nm`, `31-wifi-powersave-off` | Networking |
 | `32-canbus` | CAN interface |
+| `33-network-arp` | ARP answered only on the interface that owns the address (Ethernet + Wi-Fi on one LAN) |
+| `34-persistent-journal` | Journal on disk (64 MB cap) instead of RAM |
 | `50-kalico` | Kalico + venv + `kalico.service` |
 | `51-moonraker` | Moonraker + `moonraker.conf` |
 | `52-gingerview` | Clones GingerView and runs its own `script/install.sh` |

@@ -1,0 +1,26 @@
+#!/bin/bash
+set -xe
+export LC_ALL=C
+
+########################################
+# Functions and Basic Configuration    #
+########################################
+
+# Load common functions and set up cleanup trap
+source /common.sh
+install_cleanup_trap
+
+# Load additional configuration (e.g., BASE_USER)
+source /files/00-config
+
+########################################
+# Persistent journal                   #
+########################################
+
+# /etc/systemd/journald.conf.d overrides the volatile storage Raspberry Pi OS
+# sets in /usr/lib/systemd/journald.conf.d. systemd-tmpfiles fixes ownership
+# and ACLs of /var/log/journal on first boot.
+install -d -m 0755 /etc/systemd/journald.conf.d
+install -m 0644 /files/60-g2-persistent-journal.conf \
+    /etc/systemd/journald.conf.d/60-g2-persistent-journal.conf
+install -d -m 2755 -g systemd-journal /var/log/journal
